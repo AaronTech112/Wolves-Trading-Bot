@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Wolves AI Trading Indicator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        dark: {
+                            900: '#050505',
+                            800: '#0f0f0f',
+                            700: '#1a1a1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #ffffff; overflow-x: hidden; }
+        .text-gradient { background: linear-gradient(to right, #4ade80, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-glass { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 card-glass border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Wolves AI" class="h-12 w-auto object-contain">
+                    <span class="font-display font-bold text-xl tracking-tight hidden sm:block">Wolves<span class="text-brand-500">AI</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-300 hover:text-white transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="features.html" class="text-gray-300 hover:text-white transition-colors px-3 py-2 rounded-md text-sm font-medium">Features</a>
+                        <a href="pricing.html" class="text-gray-300 hover:text-white transition-colors px-3 py-2 rounded-md text-sm font-medium">Pricing</a>
+                        <a href="faq.html" class="text-white hover:text-brand-400 transition-colors px-3 py-2 rounded-md text-sm font-medium">FAQ</a>
+                        <a href="contact.html" class="text-gray-300 hover:text-white transition-colors px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#" class="text-gray-300 hover:text-white font-medium text-sm transition-colors">Login</a>
+                    <a href="pricing.html" class="bg-brand-500 hover:bg-brand-400 text-white px-5 py-2.5 rounded-lg font-medium text-sm transition-all shadow-[0_0_20px_rgba(34,197,94,0.3)]">Get Access</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white p-2">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden card-glass border-t border-white/5 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="features.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Features</a>
+                <a href="pricing.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Pricing</a>
+                <a href="faq.html" class="text-white block px-3 py-2 rounded-md text-base font-medium">FAQ</a>
+                <a href="contact.html" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="relative pt-40 pb-16 overflow-hidden reveal active">
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top,rgba(34,197,94,0.1)_0,rgba(5,5,5,1)_70%)]"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-6xl font-display font-bold tracking-tight mb-6">Frequently Asked <span class="text-gradient">Questions</span></h1>
+            <p class="mt-4 max-w-2xl text-xl text-gray-400 mx-auto">Everything you need to know about the Wolves AI Trading Indicator.</p>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="py-16 pb-32">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            
+            <div class="card-glass p-6 rounded-2xl border border-white/10 reveal">
+                <h3 class="text-xl font-bold text-white mb-3">Does the indicator repaint?</h3>
+                <p class="text-gray-400">No. Our signal engine is strictly "zero-repaint." Once a signal appears and the candle closes, it locks into place permanently. It will never disappear, shift, or recalculate retroactively.</p>
+            </div>
+
+            <div class="card-glass p-6 rounded-2xl border border-white/10 reveal">
+                <h3 class="text-xl font-bold text-white mb-3">Which markets and timeframes does it work on?</h3>
+                <p class="text-gray-400">Wolves AI is versatile and works across all markets available on TradingView: Forex, Crypto, Stocks, Indices, and Commodities. It functions perfectly on any timeframe, whether you are scalping on the 1-minute chart or swing trading on the daily chart.</p>
+            </div>
+
+            <div class="card-glass p-6 rounded-2xl border border-white/10 reveal">
+                <h3 class="text-xl font-bold text-white mb-3">Do I need a paid TradingView account?</h3>
+                <p class="text-gray-400">No, Wolves AI works seamlessly on the free basic TradingView plan. You do not need to upgrade your TradingView account to use our indicator suite.</p>
+            </div>
+
+            <div class="card-glass p-6 rounded-2xl border border-white/10">
+                <h3 class="text-xl font-bold text-white mb-3">Can I automate trades with Wolves AI?</h3>
+                <p class="text-gray-400">While Wolves AI is an indicator and not an execution bot, you can easily automate its signals using TradingView's alert system paired with a third-party webhook provider (such as PineConnector, 3Commas, or Alertatron) to execute trades directly on your exchange or broker.</p>
+            </div>
+
+            <div class="card-glass p-6 rounded-2xl border border-white/10">
+                <h3 class="text-xl font-bold text-white mb-3">What is included in the Smart Money Toolkit?</h3>
+                <p class="text-gray-400">The SMC Toolkit automatically detects and draws institutional levels directly on your chart. This includes accurate Order Blocks (OBs), Fair Value Gaps (FVGs), Premium/Discount zones, and Liquidity Sweeps.</p>
+            </div>
+
+            <div class="card-glass p-6 rounded-2xl border border-white/10">
+                <h3 class="text-xl font-bold text-white mb-3">How long does it take to get access after purchasing?</h3>
+                <p class="text-gray-400">Access is instant. After completing your purchase, you will receive an email with simple instructions to link your TradingView username, and the indicator will appear in your "Invite-Only Scripts" section within minutes.</p>
+            </div>
+
+        </div>
+        <div class="text-center mt-12">
+            <p class="text-gray-400">Still have questions? <a href="contact.html" class="text-brand-400 hover:underline">Contact Support</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-dark-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="logo.png" alt="Wolves AI" class="h-10 w-auto object-contain">
+                        <span class="font-display font-bold text-xl tracking-tight">Wolves<span class="text-brand-500">AI</span></span>
+                    </div>
+                    <p class="text-gray-400 max-w-sm">Premium AI-powered trading indicator suite designed to simplify complex institutional logic for everyday traders.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-brand-400">Home</a></li>
+                        <li><a href="features.html" class="text-gray-400 hover:text-brand-400">Features</a></li>
+                        <li><a href="pricing.html" class="text-gray-400 hover:text-brand-400">Pricing</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-brand-400">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="text-gray-400 hover:text-brand-400">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-brand-400">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-brand-400">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
+                <p>© 2026 Wolves AI. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) { nav.classList.add('bg-dark-900/80'); } 
+            else { nav.classList.remove('bg-dark-900/80'); }
+        });
+    </script>
+</body>
+</html>
